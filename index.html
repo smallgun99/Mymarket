@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全市場即時監控儀表板</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #131722; /* TradingView 深色背景 */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: #d1d4dc;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        .widget-box {
+            background: #1e222d;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            height: 500px; /* 固定高度讓排版整齊 */
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #787b86;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>市場行情監控中心</h1>
+
+    <div class="container">
+        
+        <div class="widget-box">
+            <div class="tradingview-widget-container">
+                <div class="tradingview-widget-container__widget"></div>
+                <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
+                {
+                "colorTheme": "dark",
+                "dateRange": "12M",
+                "showChart": true,
+                "locale": "zh_TW",
+                "largeChartUrl": "",
+                "isTransparent": true,
+                "showSymbolLogo": true,
+                "showFloatingTooltip": false,
+                "width": "100%",
+                "height": "100%",
+                "plotLineColorGrowing": "rgba(41, 98, 255, 1)",
+                "plotLineColorFalling": "rgba(41, 98, 255, 1)",
+                "gridLineColor": "rgba(42, 46, 57, 0)",
+                "scaleFontColor": "rgba(209, 212, 220, 1)",
+                "belowLineFillColorGrowing": "rgba(41, 98, 255, 0.12)",
+                "belowLineFillColorFalling": "rgba(41, 98, 255, 0.12)",
+                "belowLineFillColor": "rgba(41, 98, 255, 0.12)",
+                "symbolActiveColor": "rgba(41, 98, 255, 0.12)",
+                "tabs": [
+                    {
+                    "title": "匯率與指數",
+                    "symbols": [
+                        { "s": "TVC:DXY", "d": "美元指數" },
+                        { "s": "FX_IDC:USDTWD", "d": "美元/台幣" },
+                        { "s": "FX_IDC:USDJPY", "d": "美元/日圓" },
+                        { "s": "FX_IDC:EURUSD", "d": "歐元/美元" },
+                        { "s": "FX_IDC:USDBRL", "d": "美元/巴西里歐" }
+                    ],
+                    "originalTitle": "Forex"
+                    }
+                ]
+                }
+                </script>
+            </div>
+            </div>
+
+        <div class="widget-box">
+            <div class="tradingview-widget-container">
+                <div class="tradingview-widget-container__widget"></div>
+                <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
+                {
+                "colorTheme": "dark",
+                "dateRange": "12M",
+                "showChart": true,
+                "locale": "zh_TW",
+                "largeChartUrl": "",
+                "isTransparent": true,
+                "showSymbolLogo": true,
+                "showFloatingTooltip": false,
+                "width": "100%",
+                "height": "100%",
+                "tabs": [
+                    {
+                    "title": "美股與ETF",
+                    "symbols": [
+                        { "s": "NASDAQ:QQQ", "d": "Invesco QQQ (科技)" },
+                        { "s": "NASDAQ:SMH", "d": "VanEck 半導體 ETF" },
+                        { "s": "NASDAQ:GOOGL", "d": "Google (Alphabet)" },
+                        { "s": "NASDAQ:TSLA", "d": "Tesla" }
+                    ],
+                    "originalTitle": "Indices"
+                    }
+                ]
+                }
+                </script>
+            </div>
+            </div>
+
+        <div class="widget-box">
+            <div class="tradingview-widget-container">
+                <div class="tradingview-widget-container__widget"></div>
+                <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
+                {
+                "colorTheme": "dark",
+                "dateRange": "12M",
+                "showChart": true,
+                "locale": "zh_TW",
+                "largeChartUrl": "",
+                "isTransparent": true,
+                "showSymbolLogo": true,
+                "showFloatingTooltip": false,
+                "width": "100%",
+                "height": "100%",
+                "tabs": [
+                    {
+                    "title": "加密貨幣與黃金",
+                    "symbols": [
+                        { "s": "BINANCE:BTCUSDT", "d": "比特幣 / USDT" },
+                        { "s": "BINANCE:ETHUSDT", "d": "以太幣 / USDT" },
+                        { "s": "TVC:GOLD", "d": "黃金 (現貨)" }
+                    ],
+                    "originalTitle": "Commodities"
+                    }
+                ]
+                }
+                </script>
+            </div>
+            </div>
+
+    </div>
+
+    <div class="footer">
+        數據來源：TradingView | 股市報價可能延遲 15 分鐘
+    </div>
+
+</body>
+</html>
